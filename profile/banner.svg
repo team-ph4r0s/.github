@@ -1,115 +1,541 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="t d">
-  <title id="t">Team Pharos — открытые инструменты для безопасности и приватности</title>
-  <desc id="d">Маяк над ночным морем и надпись Team Pharos</desc>
+<!-- Copyright (c) 2025-2026 Pharos Team (team-ph4r0s) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="pharos-title pharos-desc">
+  <title id="pharos-title">Team Pharos — Independent Open-Source Security, Privacy and Local AI Tools</title>
+  <desc id="pharos-desc">Architectural illustration of an Alexandrian lighthouse standing on faceted basalt rocks above a calm night sea, casting warm golden sweeping beacon rays beside the Team Pharos typographic mark.</desc>
 
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#050816"/>
-      <stop offset="0.6" stop-color="#14224a"/>
-      <stop offset="1" stop-color="#2a4585"/>
+    <!-- Maritime Night Sky Palette -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#081022"/>
+      <stop offset="0.44" stop-color="#0c1733"/>
+      <stop offset="0.72" stop-color="#0f1d3e"/>
+      <stop offset="1" stop-color="#162952"/>
     </linearGradient>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#10224a"/>
-      <stop offset="1" stop-color="#050a1c"/>
+
+    <linearGradient id="horizonHaze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c3464" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#223e75" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#2c4c8a" stop-opacity="0.42"/>
     </linearGradient>
-    <linearGradient id="beamL" x1="1" y1="0.5" x2="0" y2="0.5">
-      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.6"/>
-      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+
+    <linearGradient id="horizonLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7f9bd1" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#7f9bd1" stop-opacity="0.22"/>
+      <stop offset="0.75" stop-color="#ffe8a8" stop-opacity="0.34"/>
+      <stop offset="0.88" stop-color="#ffd978" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#7f9bd1" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="beamR" x1="0" y1="0.5" x2="1" y2="0.5">
-      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.6"/>
-      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+
+    <!-- Sea Depth Gradients -->
+    <linearGradient id="seaBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13254b"/>
+      <stop offset="0.35" stop-color="#0d1b38"/>
+      <stop offset="1" stop-color="#070f21"/>
     </linearGradient>
-    <radialGradient id="glow">
-      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.85"/>
-      <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+
+    <linearGradient id="seaMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#172c56" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#081124" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="seaSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd978" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffe8a8" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffd978" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Sweeping Beacon Ray Gradients -->
+    <linearGradient id="beamLeftWide" x1="1" y1="0.5" x2="0" y2="0.5">
+      <stop offset="0" stop-color="#ffe8a8" stop-opacity="0.24"/>
+      <stop offset="0.32" stop-color="#ffd978" stop-opacity="0.11"/>
+      <stop offset="0.68" stop-color="#ffd978" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#ffd978" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="beamLeftCore" x1="1" y1="0.5" x2="0" y2="0.5">
+      <stop offset="0" stop-color="#fff4cc" stop-opacity="0.38"/>
+      <stop offset="0.22" stop-color="#ffe8a8" stop-opacity="0.18"/>
+      <stop offset="0.52" stop-color="#ffd978" stop-opacity="0.045"/>
+      <stop offset="0.82" stop-color="#ffd978" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffd978" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="beamRightWide" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#ffe8a8" stop-opacity="0.24"/>
+      <stop offset="0.45" stop-color="#ffd978" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#ffd978" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="beamRightCore" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#fff4cc" stop-opacity="0.36"/>
+      <stop offset="0.4" stop-color="#ffe8a8" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffd978" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="beaconHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff8de" stop-opacity="0.72"/>
+      <stop offset="0.22" stop-color="#ffe8a8" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#ffd978" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#ffd978" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fffbe6"/>
-      <stop offset="1" stop-color="#ffd24a"/>
+
+    <radialGradient id="skyGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd978" stop-opacity="0.13"/>
+      <stop offset="0.55" stop-color="#ffd978" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#0f1d3e" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="fresnelCore" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffef5"/>
+      <stop offset="0.38" stop-color="#ffe8a8"/>
+      <stop offset="0.78" stop-color="#f5be4f"/>
+      <stop offset="1" stop-color="#b87e1c"/>
+    </radialGradient>
+
+    <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e5f0ff" stop-opacity="0.52"/>
+      <stop offset="0.28" stop-color="#fff6d6" stop-opacity="0.78"/>
+      <stop offset="0.72" stop-color="#ffe8a8" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#8ca4cf" stop-opacity="0.45"/>
     </linearGradient>
-    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0.38"/>
+
+    <!-- Lighthouse Cylindrical Materials -->
+    <linearGradient id="creamCylinder" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#dce4f2"/>
+      <stop offset="0.24" stop-color="#f4f7fc"/>
+      <stop offset="0.52" stop-color="#e3eaf5"/>
+      <stop offset="0.8" stop-color="#a8b8d6"/>
+      <stop offset="1" stop-color="#7c8fb3"/>
     </linearGradient>
-    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#ffd978"/>
+
+    <linearGradient id="redCylinder" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a82c36"/>
+      <stop offset="0.24" stop-color="#cf424c"/>
+      <stop offset="0.52" stop-color="#b3303a"/>
+      <stop offset="0.82" stop-color="#7a1d25"/>
+      <stop offset="1" stop-color="#581319"/>
     </linearGradient>
-    <clipPath id="tower">
-      <polygon points="976,254 1044,254 1030,140 990,140"/>
+
+    <linearGradient id="towerShadow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#081022" stop-opacity="0.1"/>
+      <stop offset="0.2" stop-color="#fff3d1" stop-opacity="0.06"/>
+      <stop offset="0.55" stop-color="#081022" stop-opacity="0"/>
+      <stop offset="0.82" stop-color="#081022" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#081022" stop-opacity="0.46"/>
+    </linearGradient>
+
+    <linearGradient id="plinthStone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2c3d61"/>
+      <stop offset="0.25" stop-color="#485d87"/>
+      <stop offset="0.62" stop-color="#2a3a5c"/>
+      <stop offset="1" stop-color="#14203b"/>
+    </linearGradient>
+
+    <linearGradient id="domeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9404a"/>
+      <stop offset="0.34" stop-color="#b8323c"/>
+      <stop offset="0.72" stop-color="#87212a"/>
+      <stop offset="1" stop-color="#591319"/>
+    </linearGradient>
+
+    <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2c2"/>
+      <stop offset="0.55" stop-color="#ffd978"/>
+      <stop offset="1" stop-color="#b88424"/>
+    </linearGradient>
+
+    <!-- Basalt Rock Gradients -->
+    <linearGradient id="rockLit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3c63"/>
+      <stop offset="1" stop-color="#12203b"/>
+    </linearGradient>
+
+    <linearGradient id="rockMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#182747"/>
+      <stop offset="1" stop-color="#0b1529"/>
+    </linearGradient>
+
+    <linearGradient id="rockDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f1b33"/>
+      <stop offset="1" stop-color="#070d1c"/>
+    </linearGradient>
+
+    <!-- Typography Gradients -->
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f0f4fb"/>
+      <stop offset="0.62" stop-color="#f5f7fc"/>
+      <stop offset="1" stop-color="#ffe8a8"/>
+    </linearGradient>
+
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd978"/>
+      <stop offset="0.72" stop-color="#ffe8a8"/>
+      <stop offset="1" stop-color="#ffd978" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <linearGradient id="reflectionGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe8a8" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#ffd978" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffd978" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Lighthouse Tower Clip Path -->
+    <clipPath id="towerClip">
+      <polygon points="994,228 1062,228 1048,134 1008,134"/>
+    </clipPath>
+
+    <!-- Glass Lantern Clip Path -->
+    <clipPath id="glassClip">
+      <rect x="1013" y="90" width="30" height="25" rx="1"/>
+    </clipPath>
+
+    <!-- Subtle Vertical Framing Clip -->
+    <clipPath id="canvasClip">
+      <rect x="0" y="0" width="1280" height="320"/>
     </clipPath>
   </defs>
 
   <style>
-    .bl{animation:sweepL 8s ease-in-out infinite}
-    .br{animation:sweepR 8s ease-in-out infinite}
-    @keyframes sweepL{0%,100%{opacity:1}50%{opacity:.08}}
-    @keyframes sweepR{0%,100%{opacity:.08}50%{opacity:1}}
-    .st{animation:tw 4s ease-in-out infinite}
-    @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
-    .wv{animation:wv 14s linear infinite}
-    @keyframes wv{to{transform:translateX(-320px)}}
-    .pulse{animation:pulse 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-    @keyframes pulse{0%,100%{transform:scale(.85);opacity:.8}50%{transform:scale(1.1);opacity:1}}
-    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+    .beam-l {
+      animation: sweepLeft 9s ease-in-out infinite;
+    }
+    .beam-l-core {
+      animation: sweepLeftCore 9s ease-in-out infinite;
+    }
+    .beam-r {
+      animation: sweepRight 9s ease-in-out infinite;
+    }
+    .beam-r-core {
+      animation: sweepRightCore 9s ease-in-out infinite;
+    }
+    .halo {
+      animation: haloPulse 4.5s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .reflect {
+      animation: reflectShimmer 4.5s ease-in-out infinite;
+    }
+    .reflect-alt {
+      animation: reflectShimmer 5.6s ease-in-out infinite reverse;
+    }
+    .star {
+      animation: starTwinkle 5s ease-in-out infinite;
+    }
+    .s-a { animation-delay: 0s; }
+    .s-b { animation-delay: 1.4s; }
+    .s-c { animation-delay: 2.7s; }
+    .s-d { animation-delay: 3.9s; }
+    .ripple {
+      animation: seaDrift 16s linear infinite;
+    }
+    @keyframes sweepLeft {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.16; }
+    }
+    @keyframes sweepLeftCore {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.1; }
+    }
+    @keyframes sweepRight {
+      0%, 100% { opacity: 0.16; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes sweepRightCore {
+      0%, 100% { opacity: 0.1; }
+      50% { opacity: 1; }
+    }
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.86; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes reflectShimmer {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.92; }
+    }
+    @keyframes seaDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-320px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .beam-l, .beam-l-core, .beam-r, .beam-r-core, .halo, .reflect, .reflect-alt, .star, .ripple {
+        animation: none !important;
+      }
+    }
   </style>
 
-  <!-- небо -->
-  <rect width="1280" height="320" fill="url(#sky)"/>
+  <g clip-path="url(#canvasClip)">
+    <!-- Night Sky Backdrop -->
+    <rect width="1280" height="320" fill="url(#skyGrad)"/>
+    <rect x="0" y="176" width="1280" height="82" fill="url(#horizonHaze)"/>
+    <circle cx="1028" cy="103" r="260" fill="url(#skyGlow)"/>
 
-  <!-- звёзды -->
-  <g fill="#fff">
-    <circle class="st" cx="60"   cy="40"  r="1.4" style="animation-delay:0s"/>
-    <circle class="st" cx="140"  cy="76"  r="1"   style="animation-delay:1.2s"/>
-    <circle class="st" cx="230"  cy="32"  r="1.6" style="animation-delay:2.1s"/>
-    <circle class="st" cx="312"  cy="68"  r="1"   style="animation-delay:.6s"/>
-    <circle class="st" cx="420"  cy="28"  r="1.3" style="animation-delay:3s"/>
-    <circle class="st" cx="520"  cy="62"  r="1"   style="animation-delay:1.7s"/>
-    <circle class="st" cx="610"  cy="34"  r="1.5" style="animation-delay:2.6s"/>
-    <circle class="st" cx="704"  cy="70"  r="1"   style="animation-delay:.3s"/>
-    <circle class="st" cx="790"  cy="30"  r="1.2" style="animation-delay:3.4s"/>
-    <circle class="st" cx="870"  cy="62"  r="1.6" style="animation-delay:1s"/>
-    <circle class="st" cx="940"  cy="24"  r="1"   style="animation-delay:2.3s"/>
-    <circle class="st" cx="1090" cy="44"  r="1.4" style="animation-delay:.9s"/>
-    <circle class="st" cx="1160" cy="92"  r="1"   style="animation-delay:2.8s"/>
-    <circle class="st" cx="1220" cy="36"  r="1.6" style="animation-delay:1.5s"/>
-    <circle class="st" cx="1252" cy="150" r="1"   style="animation-delay:3.2s"/>
-    <circle class="st" cx="1130" cy="168" r="1"   style="animation-delay:.4s"/>
-    <circle class="st" cx="36"   cy="132" r="1"   style="animation-delay:2s"/>
+    <!-- Subtle Architectural Night Stars -->
+    <g fill="#e6edf9">
+      <circle class="star s-a" cx="54" cy="34" r="1.2"/>
+      <circle class="star s-c" cx="122" cy="62" r="0.9"/>
+      <circle class="star s-b" cx="198" cy="24" r="1.35"/>
+      <circle class="star s-d" cx="276" cy="54" r="0.9"/>
+      <circle class="star s-a" cx="352" cy="30" r="1.1"/>
+      <circle class="star s-c" cx="436" cy="68" r="0.85"/>
+      <circle class="star s-b" cx="514" cy="26" r="1.3"/>
+      <circle class="star s-d" cx="598" cy="58" r="0.9"/>
+      <circle class="star s-a" cx="684" cy="32" r="1.15"/>
+      <circle class="star s-c" cx="764" cy="64" r="1"/>
+      <circle class="star s-b" cx="842" cy="28" r="1.4"/>
+      <circle class="star s-d" cx="908" cy="72" r="0.95"/>
+      <circle class="star s-a" cx="956" cy="38" r="1.1"/>
+      <circle class="star s-c" cx="1096" cy="34" r="1.3"/>
+      <circle class="star s-b" cx="1152" cy="68" r="1"/>
+      <circle class="star s-d" cx="1218" cy="28" r="1.45"/>
+      <circle class="star s-a" cx="1248" cy="118" r="0.9"/>
+      <circle class="star s-c" cx="1178" cy="146" r="1.05"/>
+      <circle class="star s-b" cx="1118" cy="166" r="0.85"/>
+      <circle class="star s-d" cx="888" cy="162" r="0.85"/>
+      <circle class="star s-a" cx="806" cy="142" r="0.95"/>
+      <circle class="star s-c" cx="728" cy="176" r="0.8"/>
+      <circle class="star s-b" cx="38" cy="146" r="0.9"/>
+      <circle class="star s-d" cx="112" cy="212" r="0.75"/>
+    </g>
+    <!-- Faint fixed background pinpoint stars -->
+    <g fill="#c9d7f2" opacity="0.35">
+      <circle cx="160" cy="40" r="0.7"/>
+      <circle cx="312" cy="38" r="0.7"/>
+      <circle cx="478" cy="44" r="0.7"/>
+      <circle cx="642" cy="20" r="0.7"/>
+      <circle cx="812" cy="52" r="0.7"/>
+      <circle cx="984" cy="20" r="0.75"/>
+      <circle cx="1184" cy="44" r="0.7"/>
+      <circle cx="1242" cy="192" r="0.75"/>
+    </g>
+
+    <!-- Distant Alexandrian Headland Silhouettes -->
+    <polygon points="622,256 654,250 692,248 730,251 776,256" fill="#0d1a35" opacity="0.65"/>
+    <polygon points="1164,256 1196,246 1236,242 1280,238 1280,256" fill="#0d1a35" opacity="0.78"/>
+    <line x1="0" y1="256" x2="1280" y2="256" stroke="url(#horizonLine)" stroke-width="1"/>
+
+    <!-- Layered Sweeping Beacon Rays -->
+    <g>
+      <polygon class="beam-l" points="1028,103 20,-18 20,224" fill="url(#beamLeftWide)"/>
+      <polygon class="beam-l-core" points="1028,103 180,38 180,168" fill="url(#beamLeftCore)"/>
+      <polygon class="beam-r" points="1028,103 1300,32 1300,174" fill="url(#beamRightWide)"/>
+      <polygon class="beam-r-core" points="1028,103 1300,66 1300,140" fill="url(#beamRightCore)"/>
+    </g>
+
+    <!-- Calm Layered Geometric Night Sea -->
+    <rect x="0" y="256" width="1280" height="64" fill="url(#seaBase)"/>
+    <path d="M0,265 Q160,262 320,265 T640,265 T960,265 T1280,265 L1280,320 L0,320 Z" fill="url(#seaMid)"/>
+
+    <!-- Subtle Geometric Sea Crest Lines -->
+    <g class="ripple" fill="none" stroke-linecap="round">
+      <path d="M0,268 Q80,265 160,268 T320,268 T480,268 T640,268 T800,268 T960,268 T1120,268 T1280,268 T1440,268 T1600,268" stroke="#85a2db" stroke-opacity="0.2" stroke-width="1"/>
+      <path d="M0,281 Q80,277.5 160,281 T320,281 T480,281 T640,281 T800,281 T960,281 T1120,281 T1280,281 T1440,281 T1600,281" stroke="#7594d4" stroke-opacity="0.16" stroke-width="1.15"/>
+      <path d="M0,295 Q80,291 160,295 T320,295 T480,295 T640,295 T800,295 T960,295 T1120,295 T1280,295 T1440,295 T1600,295" stroke="#6c8bc9" stroke-opacity="0.12" stroke-width="1.25"/>
+      <path d="M0,309 Q80,305.5 160,309 T320,309 T480,309 T640,309 T800,309 T960,309 T1120,309 T1280,309 T1440,309 T1600,309" stroke="#5d7cb8" stroke-opacity="0.09" stroke-width="1.35"/>
+    </g>
+
+    <!-- Warm Beacon Sea Reflections -->
+    <g class="reflect">
+      <ellipse cx="1028" cy="262" rx="112" ry="6" fill="url(#seaSheen)"/>
+      <rect x="974" y="261" width="108" height="2" rx="1" fill="#ffe8a8" opacity="0.42"/>
+      <rect x="962" y="272" width="38" height="1.6" rx="0.8" fill="#ffe8a8" opacity="0.22"/>
+      <rect x="880" y="278" width="52" height="1.4" rx="0.7" fill="#ffe8a8" opacity="0.16"/>
+      <rect x="836" y="288" width="36" height="1.2" rx="0.6" fill="#ffe8a8" opacity="0.1"/>
+    </g>
+    <g class="reflect-alt" fill="#ffe8a8">
+      <rect x="990" y="266" width="76" height="1.8" rx="0.9" opacity="0.34"/>
+      <rect x="1056" y="272" width="36" height="1.6" rx="0.8" opacity="0.18"/>
+      <rect x="1124" y="280" width="44" height="1.4" rx="0.7" opacity="0.13"/>
+      <rect x="1146" y="294" width="30" height="1.2" rx="0.6" opacity="0.09"/>
+    </g>
+    <rect x="952" y="256" width="152" height="46" fill="url(#reflectionGrad)" opacity="0.22"/>
+
+    <!-- Lantern Outer Halo & Delicate Fresnel Diffraction Spikes -->
+    <circle class="halo" cx="1028" cy="103" r="68" fill="url(#beaconHalo)"/>
+    <g opacity="0.42" fill="#ffe8a8">
+      <polygon points="1028,103 978,101.5 978,104.5"/>
+      <polygon points="1028,103 1078,101.5 1078,104.5"/>
+      <polygon points="1028,103 1026.8,68 1029.2,68" opacity="0.65"/>
+      <polygon points="1028,103 1026.8,136 1029.2,136" opacity="0.5"/>
+    </g>
+
+    <!-- Faceted Geometric Basalt Rock Tiers -->
+    <g>
+      <!-- Left distant sea-stack shelf -->
+      <polygon points="894,320 916,280 946,262 968,266 958,320" fill="url(#rockMid)"/>
+      <polygon points="916,280 946,262 952,276 926,294" fill="url(#rockLit)" opacity="0.85"/>
+      <!-- Right stepped basalt buttress -->
+      <polygon points="1084,320 1072,258 1106,252 1138,274 1158,320" fill="url(#rockDark)"/>
+      <polygon points="1072,258 1106,252 1094,274 1068,284" fill="#13223d"/>
+      <!-- Central foundation rock mass -->
+      <polygon points="928,320 950,256 978,240 1078,240 1108,258 1132,320" fill="url(#rockDark)"/>
+      <!-- Lit upper left facets catching ambient sky/lantern glow -->
+      <polygon points="950,256 978,240 1004,242 982,274 944,284" fill="url(#rockLit)"/>
+      <polygon points="978,240 1028,240 1018,268 982,274" fill="url(#rockMid)"/>
+      <polygon points="1028,240 1078,240 1068,272 1018,268" fill="#111f38"/>
+      <polygon points="1004,242 1028,240 1018,268" fill="#1e3157" opacity="0.55"/>
+      <!-- Lower geometric shadow cliffs -->
+      <polygon points="928,320 944,284 982,274 996,320" fill="#091326"/>
+      <polygon points="996,320 982,274 1018,268 1038,320" fill="#0c1830"/>
+      <polygon points="1038,320 1018,268 1068,272 1084,320" fill="#070e1e"/>
+      <polygon points="1084,320 1068,272 1108,258 1132,320" fill="#050b18"/>
+      <!-- Crisp basalt top rim highlight -->
+      <polyline points="946,262 978,240 1078,240 1106,252" fill="none" stroke="#ffd978" stroke-opacity="0.22" stroke-width="1"/>
+      <!-- Subtle sea-foam contact edge -->
+      <path d="M894,302 Q912,299 930,303 M1124,300 Q1140,297 1158,301" fill="none" stroke="#9db6e6" stroke-opacity="0.28" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M926,288 Q946,284 966,288 M1088,290 Q1112,286 1132,290" fill="none" stroke="#85a3de" stroke-opacity="0.18" stroke-width="1" stroke-linecap="round"/>
+    </g>
+
+    <!-- Alexandrian Stepped Stone Plinth / Seawall Base -->
+    <g>
+      <polygon points="982,242 1074,242 1068,228 988,228" fill="url(#plinthStone)"/>
+      <rect x="985" y="226" width="86" height="3.5" rx="1" fill="#4f648f"/>
+      <line x1="986" y1="226.5" x2="1070" y2="226.5" stroke="#d4e0f5" stroke-opacity="0.35" stroke-width="0.8"/>
+      <rect x="982" y="239.5" width="92" height="2.5" fill="#101b32"/>
+      <!-- Recessed stone entrance portal -->
+      <path d="M1022,242 L1022,233.5 A6,6 0 0 1 1034,233.5 L1034,242 Z" fill="#091122"/>
+      <path d="M1022,242 L1022,233.5 A6,6 0 0 1 1034,233.5 L1034,242" fill="none" stroke="#6f84ad" stroke-opacity="0.4" stroke-width="1"/>
+      <line x1="1024" y1="241" x2="1032" y2="241" stroke="#ffd978" stroke-opacity="0.48" stroke-width="1.2"/>
+    </g>
+
+    <!-- Tapered Cylindrical Banded Lighthouse Tower -->
+    <g clip-path="url(#towerClip)">
+      <!-- Cream masonry base -->
+      <rect x="990" y="134" width="76" height="94" fill="url(#creamCylinder)"/>
+      <!-- Upper heritage crimson band -->
+      <rect x="990" y="148" width="76" height="24" fill="url(#redCylinder)"/>
+      <!-- Lower heritage crimson band -->
+      <rect x="990" y="196" width="76" height="24" fill="url(#redCylinder)"/>
+      <!-- Crisp masonry band divider seams -->
+      <line x1="990" y1="148" x2="1066" y2="148" stroke="#0b152a" stroke-opacity="0.28" stroke-width="0.9"/>
+      <line x1="990" y1="172" x2="1066" y2="172" stroke="#0b152a" stroke-opacity="0.28" stroke-width="0.9"/>
+      <line x1="990" y1="196" x2="1066" y2="196" stroke="#0b152a" stroke-opacity="0.28" stroke-width="0.9"/>
+      <line x1="990" y1="220" x2="1066" y2="220" stroke="#0b152a" stroke-opacity="0.28" stroke-width="0.9"/>
+      <!-- Subtle cylindrical vertical highlight & shadow overlay -->
+      <rect x="990" y="134" width="76" height="94" fill="url(#towerShadow)"/>
+      <line x1="1014" y1="134" x2="1008" y2="228" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+    </g>
+    <!-- Crisp tower contour lines -->
+    <line x1="994" y1="228" x2="1008" y2="134" stroke="#b5c6e6" stroke-opacity="0.22" stroke-width="0.9"/>
+    <line x1="1062" y1="228" x2="1048" y2="134" stroke="#081022" stroke-opacity="0.65" stroke-width="1"/>
+
+    <!-- Recessed Arched Watchtower Windows -->
+    <g>
+      <!-- Upper window -->
+      <path d="M1025,165 L1025,157 A3,3 0 0 1 1031,157 L1031,165 Z" fill="#101a30"/>
+      <rect x="1024" y="165" width="8" height="1.5" rx="0.5" fill="#dfe6f5" opacity="0.65"/>
+      <!-- Middle window with faint warm interior light -->
+      <path d="M1025,190 L1025,182 A3,3 0 0 1 1031,182 L1031,190 Z" fill="#131f38"/>
+      <path d="M1026,189 L1026,182.5 A2,2 0 0 1 1030,182.5 L1030,189 Z" fill="#ffd978" opacity="0.48"/>
+      <rect x="1024" y="190" width="8" height="1.5" rx="0.5" fill="#5e729b" opacity="0.7"/>
+      <!-- Lower window -->
+      <path d="M1025,215 L1025,207 A3,3 0 0 1 1031,207 L1031,215 Z" fill="#101a30"/>
+      <rect x="1024" y="215" width="8" height="1.5" rx="0.5" fill="#dfe6f5" opacity="0.5"/>
+    </g>
+
+    <!-- Corbelled Gallery Deck & Delicate Railing -->
+    <g>
+      <!-- Stepped architectural corbels under gallery -->
+      <polygon points="1008,134 1048,134 1057,128 999,128" fill="#1b2b4a"/>
+      <g stroke="#0c162b" stroke-width="1">
+        <line x1="1008" y1="128" x2="1012" y2="134"/>
+        <line x1="1018" y1="128" x2="1020" y2="134"/>
+        <line x1="1028" y1="128" x2="1028" y2="134"/>
+        <line x1="1038" y1="128" x2="1036" y2="134"/>
+        <line x1="1048" y1="128" x2="1044" y2="134"/>
+      </g>
+      <!-- Gallery deck slab -->
+      <rect x="994" y="123" width="68" height="5.5" rx="1.2" fill="#13203b"/>
+      <line x1="995" y1="123.5" x2="1061" y2="123.5" stroke="#ffd978" stroke-opacity="0.38" stroke-width="0.9"/>
+      <!-- Delicate architectural railing -->
+      <g stroke="#293d66" stroke-width="1.2" stroke-linecap="round">
+        <line x1="996" y1="114.5" x2="1060" y2="114.5"/>
+        <line x1="996" y1="119" x2="1060" y2="119" stroke-opacity="0.7" stroke-width="0.9"/>
+        <line x1="996" y1="114.5" x2="996" y2="123"/>
+        <line x1="1004" y1="114.5" x2="1004" y2="123"/>
+        <line x1="1012" y1="114.5" x2="1012" y2="123"/>
+        <line x1="1020" y1="114.5" x2="1020" y2="123"/>
+        <line x1="1028" y1="114.5" x2="1028" y2="123"/>
+        <line x1="1036" y1="114.5" x2="1036" y2="123"/>
+        <line x1="1044" y1="114.5" x2="1044" y2="123"/>
+        <line x1="1052" y1="114.5" x2="1052" y2="123"/>
+        <line x1="1060" y1="114.5" x2="1060" y2="123"/>
+      </g>
+      <line x1="996" y1="114" x2="1060" y2="114" stroke="#8aa3d4" stroke-opacity="0.28" stroke-width="0.6"/>
+    </g>
+
+    <!-- Lantern Room & Precision Fresnel Prism -->
+    <g>
+      <!-- Lower lantern base drum -->
+      <rect x="1010" y="115" width="36" height="8" rx="1" fill="#142240"/>
+      <line x1="1011" y1="115.5" x2="1045" y2="115.5" stroke="#ffd978" stroke-opacity="0.45" stroke-width="0.9"/>
+      <!-- Translucent glass housing -->
+      <rect x="1013" y="90" width="30" height="25" rx="1" fill="url(#glassGrad)"/>
+      <!-- Fresnel dioptric prism interior -->
+      <g clip-path="url(#glassClip)">
+        <circle cx="1028" cy="102.5" r="12" fill="url(#fresnelCore)" opacity="0.9"/>
+        <!-- Concentric stepped prism rings -->
+        <ellipse cx="1028" cy="102.5" rx="11" ry="9.5" fill="none" stroke="#fff7d6" stroke-width="0.9" opacity="0.85"/>
+        <ellipse cx="1028" cy="102.5" rx="8.2" ry="7.2" fill="none" stroke="#d49b2e" stroke-width="0.7" opacity="0.65"/>
+        <ellipse cx="1028" cy="102.5" rx="5.5" ry="5" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.92"/>
+        <!-- Horizontal dioptric prism ribs -->
+        <line x1="1013" y1="95.5" x2="1043" y2="95.5" stroke="#fff8de" stroke-opacity="0.55" stroke-width="0.7"/>
+        <line x1="1013" y1="99" x2="1043" y2="99" stroke="#e6b347" stroke-opacity="0.5" stroke-width="0.6"/>
+        <line x1="1013" y1="106" x2="1043" y2="106" stroke="#e6b347" stroke-opacity="0.5" stroke-width="0.6"/>
+        <line x1="1013" y1="109.5" x2="1043" y2="109.5" stroke="#fff8de" stroke-opacity="0.55" stroke-width="0.7"/>
+        <!-- Bright incandescent bullseye core -->
+        <circle cx="1028" cy="102.5" r="3.8" fill="#fffef7"/>
+        <!-- Diagonal storm-pane astragal cage bars -->
+        <line x1="1013" y1="90" x2="1028" y2="115" stroke="#182747" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="1028" y1="90" x2="1043" y2="115" stroke="#182747" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="1028" y1="90" x2="1013" y2="115" stroke="#182747" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="1043" y1="90" x2="1028" y2="115" stroke="#182747" stroke-opacity="0.6" stroke-width="1"/>
+      </g>
+      <!-- Glass housing mullions & frame -->
+      <rect x="1013" y="90" width="30" height="25" rx="1" fill="none" stroke="#152340" stroke-width="1.6"/>
+      <line x1="1021" y1="90" x2="1021" y2="115" stroke="#152340" stroke-width="1.1"/>
+      <line x1="1035" y1="90" x2="1035" y2="115" stroke="#152340" stroke-width="1.1"/>
+      <!-- Subtle lens halation bloom over mullions -->
+      <g opacity="0.32">
+        <circle class="halo" cx="1028" cy="102.5" r="24" fill="url(#beaconHalo)"/>
+      </g>
+    </g>
+
+    <!-- Cupola Dome, Eaves & Brass Lightning Spire -->
+    <g>
+      <!-- Projecting eaves cornice -->
+      <rect x="1006" y="87" width="44" height="3.8" rx="1" fill="#152442"/>
+      <line x1="1008" y1="90.3" x2="1048" y2="90.3" stroke="#ffd978" stroke-opacity="0.45" stroke-width="0.9"/>
+      <!-- Curved heritage crimson cupola -->
+      <path d="M1010,87 Q1010,69 1028,67 Q1046,69 1046,87 Z" fill="url(#domeGrad)"/>
+      <!-- Subtle cupola standing-seam ribs -->
+      <path d="M1018,87 Q1019,73 1028,67" fill="none" stroke="#ffbac0" stroke-opacity="0.22" stroke-width="0.8"/>
+      <path d="M1028,87 L1028,67" fill="none" stroke="#5e151b" stroke-opacity="0.32" stroke-width="0.8"/>
+      <path d="M1038,87 Q1037,73 1028,67" fill="none" stroke="#420c11" stroke-opacity="0.42" stroke-width="0.8"/>
+      <!-- Ventilator sphere & brass finial spire -->
+      <rect x="1024" y="65" width="8" height="2.6" rx="0.8" fill="url(#brassGrad)"/>
+      <circle cx="1028" cy="62" r="3" fill="url(#brassGrad)"/>
+      <polygon points="1027.2,59.5 1028.8,59.5 1028,50.5" fill="url(#brassGrad)"/>
+    </g>
+
+    <!-- Typographic Brand Lockup -->
+    <g font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+      <!-- Bold tracked wordmark -->
+      <text x="76" y="143" font-size="70" font-weight="800" letter-spacing="7" fill="url(#titleGrad)">TEAM PHAROS</text>
+
+      <!-- Subtle architectural gold bar accent with diamond beacon mark -->
+      <rect x="78" y="162" width="118" height="3.5" rx="1.75" fill="url(#accentBar)"/>
+      <polygon points="208,163.75 212,160.25 216,163.75 212,167.25" fill="#ffd978" opacity="0.85"/>
+
+      <!-- Universal engineering descriptor -->
+      <text x="78" y="203" font-size="20.5" font-weight="400" letter-spacing="0.3" fill="#c7d4ee">Independent Open-Source Security, Privacy &amp; Local AI Tools</text>
+
+      <!-- Crisp footer tagline -->
+      <text x="78" y="237" font-size="12.5" font-weight="600" letter-spacing="2.4" fill="#a9b9dc">OPEN SOURCE  ·  ZERO TRUST  ·  LOCAL-FIRST  ·  NO TELEMETRY</text>
+    </g>
   </g>
-
-  <!-- лучи маяка -->
-  <polygon class="bl" points="1010,118 -20,28 -20,208" fill="url(#beamL)"/>
-  <polygon class="br" points="1010,118 1300,94 1300,142" fill="url(#beamR)"/>
-  <circle class="pulse" cx="1010" cy="118" r="64" fill="url(#glow)"/>
-
-  <!-- море -->
-  <g class="wv">
-    <path d="M0 268 Q 80 258 160 268 T 320 268 T 480 268 T 640 268 T 800 268 T 960 268 T 1120 268 T 1280 268 T 1440 268 T 1600 268 V320 H0 Z" fill="url(#sea)"/>
-    <path d="M0 286 Q 80 279 160 286 T 320 286 T 480 286 T 640 286 T 800 286 T 960 286 T 1120 286 T 1280 286 T 1440 286 T 1600 286" fill="none" stroke="#7f9be0" stroke-opacity="0.22" stroke-width="1.5"/>
-    <path d="M0 302 Q 80 296 160 302 T 320 302 T 480 302 T 640 302 T 800 302 T 960 302 T 1120 302 T 1280 302 T 1440 302 T 1600 302" fill="none" stroke="#7f9be0" stroke-opacity="0.14" stroke-width="1.5"/>
-  </g>
-  <ellipse cx="1010" cy="280" rx="70" ry="7" fill="url(#glow)" opacity="0.7"/>
-
-  <!-- скалы и маяк -->
-  <polygon points="936,320 958,266 984,252 1036,252 1064,266 1088,320" fill="#070b18"/>
-  <g clip-path="url(#tower)">
-    <rect x="970" y="140" width="80" height="116" fill="#eef2fb"/>
-    <rect x="970" y="152" width="80" height="26" fill="#c8323c"/>
-    <rect x="970" y="204" width="80" height="26" fill="#c8323c"/>
-    <rect x="970" y="140" width="80" height="116" fill="url(#shade)"/>
-  </g>
-  <rect x="980" y="132" width="60" height="9" rx="2" fill="#1a2342"/>
-  <rect x="984" y="122" width="52" height="3" fill="#1a2342"/>
-  <rect x="997" y="104" width="26" height="28" rx="2" fill="url(#lamp)" stroke="#1a2342" stroke-width="2"/>
-  <line x1="1010" y1="104" x2="1010" y2="132" stroke="#1a2342" stroke-width="2"/>
-  <polygon points="991,104 1029,104 1010,84" fill="#c8323c"/>
-  <circle cx="1010" cy="81" r="3" fill="#1a2342"/>
-
-  <!-- текст -->
-  <text x="80" y="152" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="76" font-weight="800" letter-spacing="6" fill="url(#title)">TEAM PHAROS</text>
-  <rect x="84" y="172" width="96" height="4" rx="2" fill="#ffd978"/>
-  <text x="82" y="214" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" fill="#c3cfee">Открытые инструменты для безопасности и приватности</text>
-  <text x="82" y="246" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" letter-spacing="3" fill="#8497c6">OPEN SOURCE  ·  ZERO TRUST  ·  NO TELEMETRY</text>
 </svg>

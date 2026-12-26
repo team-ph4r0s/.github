@@ -41,12 +41,10 @@ The index below lists **public repositories only**.
 | Project | Summary | Stack | Version | License |
 |:--|:--|:--|:--:|:--:|
 | [**Pharos Suite**](https://github.com/team-ph4r0s/AtelierContacts) | Six offline-first Android workspace apps on shared core modules with opt-in E2EE sync. | Android · Kotlin · Gradle | `v1.0.0` | GPL-3.0-or-later (+ §7(b)) |
-| [**land.inc**](https://github.com/team-ph4r0s/land.inc) | Local 2.5D studio for observing and orchestrating 6 AI coding CLIs with anti-ban guardrails. | Win · macOS · Linux · Node.js · PixiJS | `v2.0.0`* | GPL-3.0-or-later (+ §7(b)) |
+| [**land.inc**](https://github.com/team-ph4r0s/land.inc) | Local 2.5D studio for observing and orchestrating 6 AI coding CLIs with anti-ban guardrails. | Win · macOS · Linux · Node.js · PixiJS | `v2.0.0` | GPL-3.0-or-later (+ §7(b)) |
 | [**Velafall Panel**](https://github.com/ghostoftheeleven/velafall-panel) | Self-hosted server panel (formerly Dementia Panel) with SSH, optional agent, and plugin catalog. | Linux · Windows · Node.js · React | `v0.3.60` | MIT |
 | [**Arca**](https://github.com/team-ph4r0s/arca) | Zero-trust document viewer and sanitizer inside a disposable Rust/WebAssembly sandbox. | Android · iOS · Rust · Wasm | `v0.8.1` | AGPL-3.0-only |
 | [**MPEI.Hub**](https://github.com/team-ph4r0s/mpei-next) | Privacy-first NRU MPEI companion with offline schedules, BARS 2FA, and campus map. | Android · iOS · Kotlin Multiplatform | `v0.5.6` | MIT |
-
-<sub>* Latest published GitHub release tag for <code>land.inc</code> is currently <code>v1.4</code> pending the <code>v2.0.0</code> release push.</sub>
 
 ---
 
